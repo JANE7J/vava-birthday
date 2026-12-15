@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Vava's Birthday Galaxy ✨🚀</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --space-bg: #090818;
+      --indigo-deep: #13112b;
+      --nebula-purple: #7c3aed;
+      --star-gold: #fbbf24;
+      --cyan-glow: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #05040d;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #f8fafc;
+      overflow: hidden;
+    }
+
+    .font-display {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .font-handwriting {
+      font-family: 'Caveat', cursive;
+    }
+
+    /* Mobile-first App Frame (full screen on phone, sleek cosmic phone frame on desktop) */
+    #app-shell {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      max-width: 440px;
+      margin: 0 auto;
+      background: radial-gradient(ellipse at 50% 15%, #1d1842 0%, #0d0b22 55%, #070614 100%);
+      overflow: hidden;
+      box-shadow: 0 0 60px rgba(124, 58, 237, 0.25);
+    }
+
+    @media (min-width: 500px) {
+      #app-shell {
+        height: 94dvh;
+        margin-top: 3dvh;
+        border-radius: 36px;
+        border: 2px solid rgba(167, 139, 250, 0.25);
+      }
+    }
+
+    /* Background Starfield & Fireworks Canvas */
+    #cosmos-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Stage Container */
+    .stage-view {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 64px 20px 28px;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.96);
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stage-view.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    /* Floating Animations */
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-9px) rotate(2deg); }
+    }
+    .animate-float {
+      animation: floatGentle 3.5s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.65)); transform: scale(1); }
+      50% { filter: drop-shadow(0 0 22px rgba(251, 191, 36, 0.95)); transform: scale(1.06); }
+    }
+    .animate-pulse-glow {
+      animation: pulseGlow 2.2s ease-in-out infinite;
+    }
+
+    /* Little Rocket / Fireball Mascot ("Jullu") */
+    .jullu-mascot {
+      cursor: pointer;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .jullu-mascot:active {
+      transform: scale(0.9);
+    }
+
+    /* Planet Orbs */
+    .planet-orb {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+      cursor: pointer;
+    }
+    .planet-orb:hover, .planet-orb:active {
+      transform: scale(1.1);
+    }
+
+    /* Horizon Planet Curve at Bottom */
+    .horizon-planet {
+      position: absolute;
+      bottom: -155px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 155%;
+      height: 230px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 2;
+      transition: background 0.8s ease, box-shadow 0.8s ease;
+    }
+
+    /* Glassmorphic Cosmic Card */
+    .cosmic-card {
+      background: rgba(19, 17, 46, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(167, 139, 250, 0.28);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Zodiac Wheel */
+    #zodiac-wheel {
+      transition: transform 4.2s cubic-bezier(0.15, 0.85, 0.18, 1);
+    }
+
+    /* Envelope Flap Animation */
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .envelope-opened .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    /* Candle Flame */
+    @keyframes flicker {
+      0%, 100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+      50% { transform: scale(1.1, 0.92) rotate(3deg); opacity: 0.9; }
+    }
+    .flame-active {
+      transform-origin: bottom center;
+      animation: flicker 0.75s infinite alternate ease-in-out;
+    }
+    .flame-out {
+      opacity: 0 !important;
+      transform: scale(0) !important;
+      transition: all 0.45s ease-out;
+    }
+
+    /* Custom Scrollbar for Letter & Astrology Drawer */
+    .cosmic-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .cosmic-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .cosmic-scroll::-webkit-scrollbar-thumb {
+      background: rgba(251, 191, 36, 0.45);
+      border-radius: 999px;
+    }
+
+    /* Treasure Card Reveal & Floating Sparkles */
+    @keyframes treasureShimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    .treasure-card {
+      background: linear-gradient(145deg, rgba(26, 20, 62, 0.88), rgba(13, 10, 34, 0.94));
+      border: 1px solid rgba(167, 139, 250, 0.32);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .treasure-card:active {
+      transform: scale(0.985);
+    }
+    .treasure-unlocked-turquoise {
+      border-color: rgba(45, 212, 191, 0.65) !important;
+      box-shadow: 0 0 28px rgba(45, 212, 191, 0.25), inset 0 0 18px rgba(45, 212, 191, 0.12) !important;
+    }
+    .treasure-unlocked-moonstone {
+      border-color: rgba(147, 197, 253, 0.7) !important;
+      box-shadow: 0 0 28px rgba(147, 197, 253, 0.28), inset 0 0 18px rgba(196, 181, 253, 0.14) !important;
+    }
+    .treasure-unlocked-citrine {
+      border-color: rgba(251, 191, 36, 0.7) !important;
+      box-shadow: 0 0 28px rgba(251, 191, 36, 0.28), inset 0 0 18px rgba(251, 191, 36, 0.14) !important;
+    }
+
+    /* Memory Moon Scroll Fade-In Cards */
+    @keyframes memoryFadeUp {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .memory-album-card {
+      animation: memoryFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+      background: linear-gradient(160deg, rgba(24, 19, 58, 0.85), rgba(11, 9, 29, 0.94));
+      border: 1px solid rgba(139, 92, 246, 0.38);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5), 0 0 20px rgba(56, 189, 248, 0.12);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .memory-album-card:hover {
+      border-color: rgba(56, 189, 248, 0.65);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55), 0 0 26px rgba(139, 92, 246, 0.28);
+    }
+  </style>
+</head>
+<body>
+
+<div id="app-shell">
+  <!-- Dynamic Starfield, Warp Speed, Shooting Stars & Fireworks Canvas -->
+  <canvas id="cosmos-canvas"></canvas>
+
+  <!-- Glowing Horizon Planet (Changes tint per stage) -->
+  <div id="horizon-planet" class="horizon-planet" style="background: radial-gradient(circle at 50% 15%, #6d28d9 0%, #3b1778 45%, #160933 85%); box-shadow: 0 -14px 45px rgba(139, 92, 246, 0.45);"></div>
+
+  <!-- Top Navigation & Utility Bar -->
+  <header class="absolute top-0 left-0 right-0 z-30 flex items-center justify-between px-4 pt-4 pb-2">
+    <!-- Left: Back to Map or Setup Photos -->
+    <div class="flex items-center gap-2">
+      <button id="btn-back-map" onclick="goToStage(1)" class="hidden w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white text-sm backdrop-blur-md transition active:scale-90" title="Back to Galaxy Map">
+        ←
+      </button>
+      <button onclick="openPhotoManager()" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-amber-300/30 text-[11px] font-semibold text-amber-200 backdrop-blur-md flex items-center gap-1.5 transition active:scale-95">
+        <span>📸</span>
+        <span id="photo-badge-label">5 Memories</span>
+      </button>
+    </div>
+
+    <!-- Center: Step Progress Dots -->
+    <div id="progress-dots" class="flex items-center gap-1.5">
+      <span class="h-1.5 w-5 rounded-full bg-amber-400 transition-all" data-dot="0"></span>
+      <span class="h-1.5 w-1.5 rounded-full bg-white/25 transition-all" data-dot="1"></span>
+      <span class="h-1.5 w-1.5 rounded-full bg-white/25 transition-all" data-dot="2"></span>
+      <span class="h-1.5 w-1.5 rounded-full bg-white/25 transition-all" data-dot="3"></span>
+      <span class="h-1.5 w-1.5 rounded-full bg-white/25 transition-all" data-dot="4"></span>
+      <span class="h-1.5 w-1.5 rounded-full bg-white/25 transition-all" data-dot="5"></span>
+    </div>
+
+    <!-- Right: Sound Toggle -->
+    <button id="btn-sound" onclick="toggleSound()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white text-sm backdrop-blur-md transition active:scale-90" title="Toggle Cosmic Sound">
+      🔊
+    </button>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- STAGE 0: COSMIC ARRIVAL & JULLU'S FIREBALL GUIDE ("HEY, VAVA!")       -->
+  <!-- ===================================================================== -->
+  <section id="stage-0" class="stage-view active items-center text-center">
+    <div class="mt-4 space-y-2">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/30 text-[10px] font-bold tracking-[0.2em] text-amber-300 uppercase">
+        <span>✨ 15 December · Birthday Galaxy</span>
+      </div>
+      <h1 class="font-display text-4xl font-extrabold tracking-tight text-white drop-shadow-[0_0_20px_rgba(251,191,36,0.35)]">
+        HEY, VAVA!
+      </h1>
+      <p class="text-sm text-indigo-100/90 max-w-[260px] mx-auto leading-relaxed">
+        Someone made <span class="text-amber-300 font-bold">a whole galaxy</span> just for you.
+      </p>
+    </div>
+
+    <!-- Interactive Jullu Fireball / Rocket Mascot -->
+    <div class="my-auto flex flex-col items-center">
+      <div id="intro-speech-bubble" class="mb-4 px-4 py-2.5 rounded-2xl cosmic-card border-amber-300/40 max-w-[270px] shadow-xl">
+        <p id="intro-speech-text" class="text-xs font-semibold text-amber-100 leading-relaxed">
+          Tap the little fireball to begin ✨
+        </p>
+      </div>
+
+      <div onclick="advanceIntroSpeech()" class="jullu-mascot animate-float relative flex flex-col items-center">
+        <svg viewBox="0 0 120 130" class="w-28 h-28 overflow-visible animate-pulse-glow">
+          <defs>
+            <radialGradient id="fireballGlow" cx="50%" cy="55%" r="50%">
+              <stop offset="0%" stop-color="#fef08a" />
+              <stop offset="55%" stop-color="#f59e0b" />
+              <stop offset="100%" stop-color="#ea580c" />
+            </radialGradient>
+          </defs>
+          <!-- Flame Crown -->
+          <path d="M60 8 C75 28, 92 46, 92 72 C92 94, 77 110, 60 110 C43 110, 28 94, 28 72 C28 46, 45 28, 60 8 Z" fill="url(#fireballGlow)" />
+          <path d="M60 24 C70 40, 82 54, 82 74 C82 90, 72 102, 60 102 C48 102, 38 90, 38 74 C38 54, 50 40, 60 24 Z" fill="#fef3c7" opacity="0.55" />
+          <!-- Cute Eyes & Smile -->
+          <circle cx="49" cy="72" r="4.5" fill="#1e1b4b" />
+          <circle cx="71" cy="72" r="4.5" fill="#1e1b4b" />
+          <circle cx="47.5" cy="70.5" r="1.5" fill="#ffffff" />
+          <circle cx="69.5" cy="70.5" r="1.5" fill="#ffffff" />
+          <ellipse cx="42" cy="79" rx="4" ry="2.5" fill="#fb7185" opacity="0.75" />
+          <ellipse cx="78" cy="79" rx="4" ry="2.5" fill="#fb7185" opacity="0.75" />
+          <path d="M54 80 Q60 86 66 80" stroke="#1e1b4b" stroke-width="2.8" fill="none" stroke-linecap="round" />
+        </svg>
+        <span class="mt-1 px-3 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-[11px] font-extrabold text-amber-200 tracking-wide">
+          Jullu 🚀
+        </span>
+      </div>
+
+      <p id="intro-tap-hint" class="text-[11px] text-indigo-300/80 mt-3 animate-pulse">
+        👆 Tap Jullu to continue
+      </p>
+    </div>
+
+    <div class="pb-2 z-10">
+      <p class="text-[10px] font-bold tracking-[0.22em] text-purple-300/80 uppercase">
+        Planet Vava · Ready for Launch
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- STAGE 1: VAVA'S GALAXY — 4-PLANET ORBITAL NAVIGATION MAP              -->
+  <!-- ===================================================================== -->
+  <section id="stage-1" class="stage-view">
+    <div class="text-center z-10">
+      <p class="text-[10px] font-bold tracking-[0.22em] text-amber-300/90 uppercase">
+        Made With Love By Jullu
+      </p>
+      <h2 class="font-display text-2xl font-extrabold text-white mt-0.5">
+        Vava's Galaxy
+      </h2>
+      <p class="text-xs text-indigo-200/80 mt-0.5">
+        Tap any planet to explore your birthday universe
+      </p>
+    </div>
+
+    <!-- Orbital Map Canvas with 4 Planets -->
+    <div class="relative flex-1 my-2 flex items-center justify-center">
+      <!-- Dotted Orbital Path SVG -->
+      <svg viewBox="0 0 340 420" class="absolute inset-0 w-full h-full pointer-events-none">
+        <path d="M95 330 C60 265, 255 265, 235 205 C215 145, 75 160, 100 95 C115 58, 200 55, 235 65"
+              fill="none" stroke="rgba(251, 191, 36, 0.35)" stroke-width="2.2" stroke-dasharray="6 7" stroke-linecap="round" />
+      </svg>
+
+      <!-- PLANET 4 (Top Right): CAKE PLANET -->
+      <div onclick="goToStage(5)" class="planet-orb absolute top-[6%] right-[12%] flex flex-col items-center">
+        <div class="relative w-16 h-16 rounded-full bg-gradient-to-br from-pink-400 via-rose-500 to-purple-800 shadow-[0_0_25px_rgba(244,114,182,0.55)] border border-pink-200/40 flex items-center justify-center">
+          <span class="text-2xl">🎂</span>
+          <span id="check-5" class="hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-emerald-400 text-slate-950 text-[11px] font-extrabold flex items-center justify-center shadow">✓</span>
+        </div>
+        <span class="mt-1.5 text-[10px] font-extrabold tracking-wider text-pink-200 uppercase bg-slate-950/70 px-2 py-0.5 rounded-full border border-pink-400/30">
+          Cake Planet
+        </span>
+      </div>
+
+      <!-- PLANET 3 (Upper Left): MEMORY MOON -->
+      <div onclick="goToStage(4)" class="planet-orb absolute top-[24%] left-[10%] flex flex-col items-center">
+        <div class="relative w-16 h-16 rounded-full bg-gradient-to-br from-slate-200 via-indigo-300 to-slate-600 shadow-[0_0_25px_rgba(165,180,252,0.5)] border border-white/50 flex items-center justify-center">
+          <span class="text-2xl">🌙</span>
+          <span id="check-4" class="hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-emerald-400 text-slate-950 text-[11px] font-extrabold flex items-center justify-center shadow">✓</span>
+        </div>
+        <span class="mt-1.5 text-[10px] font-extrabold tracking-wider text-indigo-100 uppercase bg-slate-950/70 px-2 py-0.5 rounded-full border border-indigo-300/30">
+          Memory Moon
+        </span>
+      </div>
+
+      <!-- PLANET 2 (Middle Right): NOTE NEBULA -->
+      <div onclick="goToStage(3)" class="planet-orb absolute top-[46%] right-[10%] flex flex-col items-center">
+        <div class="relative w-16 h-16 rounded-full bg-gradient-to-br from-teal-300 via-cyan-500 to-indigo-800 shadow-[0_0_25px_rgba(45,212,191,0.55)] border border-teal-200/40 flex items-center justify-center">
+          <span class="text-2xl">🔮</span>
+          <span id="check-3" class="hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-emerald-400 text-slate-950 text-[11px] font-extrabold flex items-center justify-center shadow">✓</span>
+        </div>
+        <span class="mt-1.5 text-[10px] font-extrabold tracking-wider text-teal-200 uppercase bg-slate-950/70 px-2 py-0.5 rounded-full border border-teal-400/30">
+          Note Nebula
+        </span>
+      </div>
+
+      <!-- PLANET 1 (Bottom Left): LUCKY ORBIT -->
+      <div onclick="goToStage(2)" class="planet-orb absolute bottom-[14%] left-[12%] flex flex-col items-center">
+        <div class="relative w-16 h-16 rounded-full bg-gradient-to-br from-amber-300 via-orange-500 to-purple-900 shadow-[0_0_25px_rgba(251,191,36,0.55)] border border-amber-200/50 flex items-center justify-center">
+          <!-- Saturn Ring -->
+          <div class="absolute w-24 h-5 rounded-full border-2 border-amber-200/60 -rotate-12 pointer-events-none"></div>
+          <span class="text-2xl">♐</span>
+          <span id="check-2" class="hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-emerald-400 text-slate-950 text-[11px] font-extrabold flex items-center justify-center shadow">✓</span>
+        </div>
+        <span class="mt-1.5 text-[10px] font-extrabold tracking-wider text-amber-200 uppercase bg-slate-950/70 px-2 py-0.5 rounded-full border border-amber-400/30">
+          Lucky Orbit
+        </span>
+      </div>
+
+      <!-- Jullu Guided Prompt Pill -->
+      <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[300px] cosmic-card rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5 border-amber-300/35">
+        <span class="text-xl animate-bounce">🔥</span>
+        <p id="map-guide-text" class="text-[11px] text-indigo-100 font-medium leading-snug">
+          First stop: <span class="text-amber-300 font-bold">Lucky Orbit</span>! Let's spin your birthday stars ✨
+        </p>
+      </div>
+    </div>
+
+    <div class="text-center pb-1 z-10">
+      <span class="text-[10px] font-bold tracking-[0.25em] text-purple-300/75 uppercase">Planet Vava</span>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- STAGE 2: LUCKY ORBIT — ZODIAC WHEEL & NILEENA'S ASTROLOGY PROFILE     -->
+  <!-- ===================================================================== -->
+  <section id="stage-2" class="stage-view">
+    <div class="text-center z-10 shrink-0">
+      <p class="text-[10px] font-bold tracking-[0.22em] text-amber-300 uppercase">Lucky Orbit</p>
+      <h2 class="font-display text-xl font-extrabold text-white mt-0.5">
+        Spin your stars, Vava
+      </h2>
+      <p class="text-[11px] text-indigo-200/80">15 December · Birthday Stars ✨</p>
+    </div>
+
+    <!-- Interactive Zodiac Wheel & Result Card -->
+    <div class="my-auto flex flex-col items-center justify-center z-10 space-y-3 overflow-y-auto cosmic-scroll py-1">
+      <!-- Wheel Container -->
+      <div id="wheel-container" class="relative w-56 h-56 flex items-center justify-center shrink-0">
+        <!-- Top Pointer -->
+        <div class="absolute -top-2 z-20 text-amber-300 text-xl drop-shadow-[0_0_8px_rgba(251,191,36,0.9)]">▼</div>
+        <svg id="zodiac-wheel" viewBox="0 0 220 220" class="w-full h-full drop-shadow-[0_0_30px_rgba(124,58,237,0.45)]" style="transform: rotate(180deg);"></svg>
+        <!-- Center Spin Button -->
+        <button id="btn-spin-wheel" onclick="spinZodiacWheel()" class="absolute z-20 w-16 h-16 rounded-full bg-gradient-to-br from-amber-300 via-amber-400 to-orange-500 text-slate-950 font-extrabold text-xs tracking-wider uppercase shadow-[0_0_20px_rgba(251,191,36,0.85)] border-2 border-white active:scale-90 transition">
+          SPIN ✨
+        </button>
+      </div>
+
+      <!-- Sagittarius Result Card (Revealed after spin) -->
+      <div id="zodiac-result-card" class="hidden w-full cosmic-card rounded-3xl p-4 border-amber-300/45 space-y-2.5 text-center">
+        <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-[10px] font-extrabold text-amber-200 uppercase tracking-wider">
+          <span>♐ Your Stars Got You 100%</span>
+        </div>
+        <h3 class="font-display text-2xl font-extrabold text-amber-300 tracking-wide">
+          SAGITTARIUS
+        </h3>
+        <p class="text-xs text-indigo-100 leading-relaxed">
+          Your laugh fills the room. Your plans fill the calendar. Ruled by <span class="text-amber-300 font-bold">Jupiter</span> (Mutable Fire) with a <span class="text-sky-300 font-bold">Gemini Moon</span> & <span class="text-teal-300 font-bold">Life Path 7</span>.
+        </p>
+
+        <!-- Quick Birth Profile Pills -->
+        <div class="grid grid-cols-2 gap-1.5 pt-1 text-left text-[11px]">
+          <div class="bg-white/5 rounded-xl p-2 border border-white/10">
+            <span class="text-indigo-300 block text-[9px] uppercase font-bold">Birthstone</span>
+            <span class="text-teal-200 font-bold">Turquoise & Blue Topaz</span>
+          </div>
+          <div class="bg-white/5 rounded-xl p-2 border border-white/10">
+            <span class="text-indigo-300 block text-[9px] uppercase font-bold">Chinese Zodiac</span>
+            <span class="text-amber-200 font-bold">Wood Rooster (2005)</span>
+          </div>
+          <div class="bg-white/5 rounded-xl p-2 border border-white/10">
+            <span class="text-indigo-300 block text-[9px] uppercase font-bold">Lucky Symbols</span>
+            <span class="text-purple-200 font-bold">Purple · Horse · 3, 5, 9</span>
+          </div>
+          <div class="bg-white/5 rounded-xl p-2 border border-white/10">
+            <span class="text-indigo-300 block text-[9px] uppercase font-bold">Sister Lore</span>
+            <span class="text-pink-200 font-bold">Jullu's 1st-Born Child 🤭</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Action Button -->
+    <div class="pt-1 pb-2 z-20 shrink-0">
+      <button id="btn-lucky-next" onclick="completeStopAndReturn(2)" class="w-full py-3 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 font-extrabold text-xs shadow-lg active:scale-95 transition">
+        Next stop, please →
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- STAGE 3: NOTE NEBULA — PERSONALISED ASTROLOGY & COSMIC SECRETS        -->
+  <!-- ===================================================================== -->
+  <section id="stage-3" class="stage-view">
+    <!-- Subtle Floating Cosmic Particles Overlay -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden z-0">
+      <span class="absolute top-[14%] left-[8%] text-teal-300/50 text-xs animate-pulse">✦</span>
+      <span class="absolute top-[28%] right-[9%] text-amber-300/60 text-sm animate-bounce" style="animation-duration: 3.4s;">✧</span>
+      <span class="absolute top-[52%] left-[6%] text-sky-300/50 text-xs animate-pulse" style="animation-delay: 0.7s;">⋆</span>
+      <span class="absolute top-[72%] right-[8%] text-purple-300/60 text-xs animate-pulse" style="animation-delay: 1.2s;">✦</span>
+    </div>
+
+    <!-- Header -->
+    <div class="text-center z-10 shrink-0">
+      <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-purple-500/15 border border-purple-400/30 text-[10px] font-bold tracking-[0.2em] text-sky-300 uppercase">
+        <span>🔮 Note Nebula</span>
+        <span>·</span>
+        <span id="secrets-counter-pill" class="text-amber-300">0 / 3 Secrets Unlocked</span>
+      </div>
+      <h2 class="font-display text-lg sm:text-xl font-extrabold text-white mt-1.5 leading-snug tracking-tight">
+        PSST, NILEENA... THE UNIVERSE LEFT YOU THREE SECRETS.
+      </h2>
+      <p class="text-xs text-indigo-200/85 mt-0.5">
+        Three cosmic treasures. Three things worth discovering.
+      </p>
+    </div>
+
+    <!-- Scrollable Treasure Vault (3 Main Gemstone Cards + 5 Collectible Astrology Cards) -->
+    <div class="relative z-10 flex-1 overflow-y-auto cosmic-scroll my-2.5 pr-1 space-y-3">
+      <!-- 3 Main Cosmic Treasure Cards Container -->
+      <div id="main-treasures-list" class="space-y-2.5"></div>
+
+      <!-- Divider for Additional Collectible Astrology Cards -->
+      <div class="pt-2 pb-0.5 flex items-center gap-2">
+        <div class="h-px flex-1 bg-gradient-to-r from-transparent via-purple-400/40 to-transparent"></div>
+        <span class="text-[10px] font-extrabold tracking-[0.18em] text-amber-300/90 uppercase">
+          ✦ Nileena's Cosmic Relics ✦
+        </span>
+        <div class="h-px flex-1 bg-gradient-to-r from-transparent via-purple-400/40 to-transparent"></div>
+      </div>
+
+      <!-- 5 Collectible Astrology Fact Cards Container -->
+      <div id="bonus-relics-list" class="space-y-2 pb-2"></div>
+    </div>
+
+    <!-- Bottom Action Button -->
+    <div class="pt-1 pb-2 z-20 shrink-0">
+      <button onclick="completeStopAndReturn(3)" class="w-full py-3 rounded-full bg-gradient-to-r from-teal-400 via-sky-400 to-amber-300 text-slate-950 font-extrabold text-xs tracking-wide shadow-[0_0_24px_rgba(56,189,248,0.4)] active:scale-95 transition">
+        Unlock your next cosmic secret →
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- STAGE 4: MEMORY MOON — REAL PHOTOGRAPHS & PERSONAL CAPTIONS           -->
+  <!-- ===================================================================== -->
+  <section id="stage-4" class="stage-view">
+    <!-- Decorative Tiny Stars & Moons -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden z-0">
+      <span class="absolute top-[13%] left-[7%] text-amber-200/50 text-xs animate-pulse">🌙</span>
+      <span class="absolute top-[30%] right-[6%] text-sky-300/60 text-xs animate-pulse" style="animation-delay: 0.6s;">✦</span>
+      <span class="absolute top-[58%] left-[5%] text-purple-300/60 text-sm animate-pulse" style="animation-delay: 1.1s;">✧</span>
+      <span class="absolute top-[80%] right-[7%] text-amber-300/50 text-xs animate-pulse" style="animation-delay: 1.6s;">⋆</span>
+    </div>
+
+    <!-- Header -->
+    <div class="text-center z-10 shrink-0">
+      <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-300/30 text-[10px] font-bold tracking-[0.2em] text-indigo-200 uppercase">
+        <span>🌙 MEMORY MOON</span>
+        <span>·</span>
+        <span id="memory-moon-counter" class="text-amber-300">5 / 5 Memories</span>
+      </div>
+      <h2 class="font-display text-2xl font-extrabold text-white mt-1 tracking-tight">
+        MEMORY MOON
+      </h2>
+      <p class="text-xs text-indigo-100/90 mt-0.5 max-w-[300px] mx-auto leading-snug">
+        A little collection of chaos, memories and questionable decisions.
+      </p>
+      <p class="text-[11px] text-amber-300/85 font-medium mt-1">
+        Some moments deserved a permanent place in the universe.
+      </p>
+    </div>
+
+    <!-- Scrollable Camera-Roll Floating Galaxy Album -->
+    <div id="memory-album-scroll" class="relative z-10 flex-1 overflow-y-auto cosmic-scroll my-2.5 pr-1 space-y-3.5">
+      <!-- 5 Individual Rounded Memory Cards injected by JS -->
+    </div>
+
+    <!-- Bottom Action Bar (Preserves Photo Uploader & Galaxy Navigation) -->
+    <div class="flex items-center justify-between gap-2 pt-1 pb-2 z-20 shrink-0">
+      <button onclick="openPhotoManager()" class="px-3.5 py-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/20 text-white text-xs font-bold active:scale-95 transition flex items-center gap-1.5">
+        <span>📷</span>
+        <span>Load / Edit Photos</span>
+      </button>
+      <button onclick="completeStopAndReturn(4)" class="flex-1 py-2.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 font-extrabold text-xs shadow-lg active:scale-95 transition">
+        Continue exploring →
+      </button>
+    </div>
+
+    <!-- Full-Size Original Photo Lightbox Modal -->
+    <div id="memory-modal" onclick="closeMemoryModal()" class="hidden absolute inset-0 z-40 flex flex-col items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md transition-opacity">
+      <div onclick="event.stopPropagation()" class="w-full max-w-[370px] cosmic-card rounded-3xl p-3.5 border-sky-400/45 shadow-[0_0_45px_rgba(139,92,246,0.45)] flex flex-col items-center">
+        <!-- Top Modal Controls -->
+        <div class="w-full flex items-center justify-between pb-2.5 px-1">
+          <span id="lightbox-index-badge" class="text-[11px] font-extrabold tracking-wider text-sky-300 uppercase">
+            Memory 1 of 5
+          </span>
+          <button onclick="closeMemoryModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white text-sm font-bold flex items-center justify-center active:scale-90 transition" title="Close">
+            ✕
+          </button>
+        </div>
+
+        <!-- Uncropped Large Photograph Container -->
+        <div id="memory-photo-slot" class="w-full max-h-[54dvh] rounded-2xl overflow-hidden bg-slate-900/90 border border-white/10 flex items-center justify-center">
+          <!-- Full image injected here -->
+        </div>
+
+        <!-- Exact Caption Underneath -->
+        <p id="memory-caption-text" class="text-base font-bold text-white text-center mt-3 px-2">
+          fav photo of all time 🤭
+        </p>
+
+        <!-- Prev / Next Camera Roll Switcher -->
+        <div class="w-full flex items-center justify-between gap-2 mt-3 pt-2 border-t border-white/10">
+          <button onclick="stepMemoryLightbox(-1)" class="px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold text-indigo-100 active:scale-95 transition">
+            ← Prev
+          </button>
+          <button onclick="closeMemoryModal()" class="px-4 py-1.5 rounded-full bg-purple-500/25 border border-purple-400/40 text-xs font-bold text-purple-200 active:scale-95 transition">
+            Back to Album
+          </button>
+          <button onclick="stepMemoryLightbox(1)" class="px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold text-indigo-100 active:scale-95 transition">
+            Next →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- STAGE 5: CAKE PLANET — WAX-SEALED LETTER + BIRTHDAY CAKE & FINALE     -->
+  <!-- ===================================================================== -->
+  <section id="stage-5" class="stage-view">
+    <!-- SUB-VIEW 5A: WAX-SEALED ENVELOPE & LETTER -->
+    <div id="cake-letter-view" class="flex-1 flex flex-col justify-between">
+      <div class="text-center">
+        <p class="text-[10px] font-bold tracking-[0.22em] text-pink-300 uppercase">Cake Planet</p>
+        <h2 class="font-display text-xl font-extrabold text-white mt-0.5">
+          Jullu wrote you something
+        </h2>
+      </div>
+
+      <!-- Closed Wax-Sealed Envelope -->
+      <div id="closed-envelope-box" onclick="openBirthdayEnvelope()" class="my-auto mx-auto w-full max-w-[300px] cursor-pointer group">
+        <div class="relative h-48 rounded-2xl bg-gradient-to-b from-indigo-900 to-purple-950 border-2 border-purple-400/40 shadow-[0_20px_50px_rgba(124,58,237,0.45)] flex flex-col items-center justify-center overflow-hidden transition group-active:scale-95">
+          <!-- Envelope Top Flap -->
+          <svg viewBox="0 0 300 110" preserveAspectRatio="none" class="absolute top-0 left-0 w-full h-28">
+            <polygon points="0,0 300,0 150,105" fill="#312e81" />
+            <polyline points="0,0 150,105 300,0" fill="none" stroke="rgba(196,181,253,0.45)" stroke-width="2" />
+          </svg>
+
+          <!-- Pulsing Gold Wax Seal -->
+          <div class="relative z-10 w-14 h-14 rounded-full bg-gradient-to-br from-amber-200 via-amber-400 to-amber-600 border-2 border-amber-100 shadow-lg flex items-center justify-center animate-pulse-glow mt-4">
+            <span class="text-xl">💛</span>
+          </div>
+
+          <p class="relative z-10 font-display font-bold text-sm text-white mt-3">For Vava</p>
+          <p class="relative z-10 text-[11px] text-amber-300/90 font-medium">tap the seal</p>
+        </div>
+      </div>
+
+      <!-- Opened Birthday Letter Card -->
+      <div id="opened-letter-box" class="hidden my-auto flex-1 max-h-[68dvh] flex flex-col cosmic-card rounded-3xl p-5 border-purple-300/35 shadow-2xl overflow-hidden">
+        <div class="flex items-center justify-between border-b border-white/10 pb-2.5 mb-3 shrink-0">
+          <span class="font-display font-bold text-sm text-amber-300">Dear Vava,</span>
+          <span class="text-[10px] px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-200 font-bold">💌 From Jullu</span>
+        </div>
+
+        <div class="overflow-y-auto cosmic-scroll pr-1 space-y-3 text-xs sm:text-[13px] text-indigo-50 leading-relaxed font-medium">
+          <p class="font-extrabold text-sm text-amber-200">
+            HAPPYYYY BIRTHDAY VAVEEEEEE!! 😭❤️
+          </p>
+          <p>
+            You will forever be my <span class="text-amber-300 font-bold">FIRST-BORN CHILD</span>, even though we're literally just ONE year apart. 🤭 Like, I don't remember giving birth to you, but motherhood chose me. 😌
+          </p>
+          <p class="italic text-pink-200">
+            FAAAA- (I'm trying to be emotional here, please cooperate 😭)
+          </p>
+          <p>
+            Anywayyy, wishing you a year full of happiness, success, crazy adventures and just the right amount of stupidity to keep life interesting. May all your dreams come true, may your bank balance grow, and may your brain cells finally start cooperating. 💀
+          </p>
+          <p>
+            Stay the same annoying little creature you are. Love youuu! Have the best birthdayyyy! 🥳❤️
+          </p>
+          <p class="text-right font-display font-bold text-amber-300 pt-1">
+            — Jullu
+          </p>
+        </div>
+
+        <button onclick="showBirthdayCakeStage()" class="mt-4 w-full py-3 rounded-full bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-400 text-slate-950 font-extrabold text-xs tracking-wider uppercase shadow-lg active:scale-95 transition shrink-0">
+          TAP THE CAKE 🎂
+        </button>
+      </div>
+
+      <div class="h-4"></div>
+    </div>
+
+    <!-- SUB-VIEW 5B: COSMIC BIRTHDAY CAKE & 3-2-1 FIREWORKS FINALE -->
+    <div id="cake-wish-view" class="hidden flex-1 flex flex-col justify-between items-center text-center">
+      <div id="cake-header">
+        <p class="text-[10px] font-bold tracking-[0.22em] text-amber-300 uppercase">Cake Planet</p>
+        <h2 class="font-display text-2xl font-extrabold text-white mt-0.5">
+          Make a wish, Vava
+        </h2>
+      </div>
+
+      <!-- Grand Finale Title (Appears after blowing candles) -->
+      <div id="finale-banner" class="hidden space-y-1 mt-1">
+        <p class="font-display text-3xl font-extrabold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-300 to-pink-300 drop-shadow-[0_0_20px_rgba(251,191,36,0.65)]">
+          HAPPY BIRTHDAY<br/>VAVA
+        </p>
+      </div>
+
+      <!-- 3-Tier Cosmic Purple, Cream & Gold Birthday Cake SVG -->
+      <div class="my-auto relative flex flex-col items-center">
+        <!-- 3-2-1 Countdown Overlay -->
+        <div id="countdown-display" class="hidden font-display text-6xl font-extrabold text-amber-300 drop-shadow-[0_0_25px_rgba(251,191,36,0.95)] mb-2 animate-bounce">
+          3
+        </div>
+
+        <svg viewBox="0 0 240 210" class="w-56 h-48 overflow-visible drop-shadow-[0_14px_30px_rgba(0,0,0,0.6)]">
+          <!-- Gold Cake Stand -->
+          <ellipse cx="120" cy="184" rx="96" ry="12" fill="#fbbf24" opacity="0.85" />
+          <rect x="112" y="184" width="16" height="16" fill="#d97706" />
+          <ellipse cx="120" cy="200" rx="45" ry="7" fill="#fbbf24" />
+
+          <!-- Bottom Tier (Deep Cosmic Purple) -->
+          <rect x="42" y="136" width="156" height="46" rx="10" fill="#4c1d95" stroke="#fbbf24" stroke-width="1.5" />
+          <path d="M42 142 Q55 154 68 142 Q81 154 94 142 Q107 154 120 142 Q133 154 146 142 Q159 154 172 142 Q185 154 198 142 L198 136 L42 136 Z" fill="#fef3c7" />
+
+          <!-- Middle Tier (Cream & Gold Stars) -->
+          <rect x="62" y="96" width="116" height="40" rx="9" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" />
+          <circle cx="85" cy="116" r="3" fill="#7c3aed" />
+          <circle cx="120" cy="116" r="3.5" fill="#f59e0b" />
+          <circle cx="155" cy="116" r="3" fill="#7c3aed" />
+
+          <!-- Top Tier (Royal Violet) -->
+          <rect x="82" y="60" width="76" height="36" rx="8" fill="#6d28d9" stroke="#fbbf24" stroke-width="1.5" />
+          <path d="M82 65 Q92 75 102 65 Q112 75 122 65 Q132 75 142 65 Q150 73 158 65 L158 60 L82 60 Z" fill="#fde68a" />
+
+          <!-- 3 Candles -->
+          <rect x="96" y="34" width="7" height="26" rx="3" fill="#fef08a" />
+          <rect x="116.5" y="30" width="7" height="30" rx="3" fill="#fbcfe8" />
+          <rect x="137" y="34" width="7" height="26" rx="3" fill="#bae6fd" />
+
+          <!-- 3 Glowing Flames -->
+          <g id="cake-flames">
+            <path class="flame-active" d="M99.5 14 C105 22, 106 29, 99.5 32 C93 29, 94 22, 99.5 14 Z" fill="#fbbf24" />
+            <path class="flame-active" d="M120 10 C125.5 18, 126.5 25, 120 28 C113.5 25, 114.5 18, 120 10 Z" fill="#fbbf24" />
+            <path class="flame-active" d="M140.5 14 C146 22, 147 29, 140.5 32 C134 29, 135 22, 140.5 14 Z" fill="#fbbf24" />
+          </g>
+        </svg>
+
+        <!-- Final Quote Card (Appears after candles blown out) -->
+        <div id="finale-quote-card" class="hidden mt-4 cosmic-card rounded-2xl p-4 max-w-xs border-amber-300/40">
+          <p class="text-xs text-indigo-100 leading-relaxed">
+            "Every star in this galaxy was placed here for you. Happy birthday, Vava ✨"
+          </p>
+          <p class="text-xs font-bold text-amber-300 mt-1.5">— Jullu</p>
+        </div>
+      </div>
+
+      <!-- Blow Out Candles / Replay Controls -->
+      <div class="w-full pb-4 z-20 space-y-2">
+        <button id="btn-blow-candles" onclick="startCandleCountdown()" class="w-full py-3.5 rounded-full bg-gradient-to-r from-amber-400 via-orange-400 to-pink-500 text-slate-950 font-extrabold text-sm shadow-[0_0_25px_rgba(251,191,36,0.5)] active:scale-95 transition">
+          Blow out the candles 🕯️✨
+        </button>
+
+        <button id="btn-replay-galaxy" onclick="replayFullGalaxy()" class="hidden w-full py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold backdrop-blur-md transition">
+          ↺ Replay Vava's Galaxy
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PHOTO MANAGER DRAWER (Attach Your 5 Real Gallery Screenshots)         -->
+  <!-- ===================================================================== -->
+  <div id="photo-manager-modal" class="hidden absolute inset-0 z-50 bg-slate-950/85 backdrop-blur-lg p-5 flex flex-col justify-between">
+    <div class="flex items-center justify-between border-b border-white/10 pb-3">
+      <div>
+        <h3 class="font-display font-extrabold text-base text-amber-300">📸 Memory Moon Photos</h3>
+        <p class="text-[11px] text-indigo-200/80">Tap any slot to load your real gallery screenshot</p>
+      </div>
+      <button onclick="closePhotoManager()" class="w-8 h-8 rounded-full bg-white/10 text-white text-sm font-bold">✕</button>
+    </div>
+
+    <div id="photo-slots-list" class="my-3 flex-1 overflow-y-auto cosmic-scroll space-y-2.5 pr-1">
+      <!-- 5 Photo Upload Slots injected by JS -->
+    </div>
+
+    <div class="space-y-2 pt-2 border-t border-white/10">
+      <label for="bulk-gallery-input" class="block w-full py-2.5 rounded-full bg-amber-400 text-slate-950 text-center font-extrabold text-xs cursor-pointer shadow-lg active:scale-95 transition">
+        📂 Select Up to 5 Photos At Once
+      </label>
+      <input id="bulk-gallery-input" type="file" accept="image/*" multiple class="hidden" onchange="handleBulkUpload(event)" />
+      <button onclick="closePhotoManager()" class="w-full py-2 rounded-full bg-white/10 text-white text-xs font-semibold">
+        Done
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // =========================================================================
+  // 1. COSMIC STARFIELD, SHOOTING STARS & FIREWORKS CANVAS ENGINE
+  // =========================================================================
+  const canvas = document.getElementById('cosmos-canvas');
+  const ctx = canvas.getContext('2d');
+  let stars = [];
+  let shootingStars = [];
+  let fireworkParticles = [];
+  let warpSpeed = false;
+
+  function resizeCanvas() {
+    const shell = document.getElementById('app-shell');
+    if (!shell || !canvas) return;
+    canvas.width = shell.clientWidth;
+    canvas.height = shell.clientHeight;
+  }
+
+  function initStars() {
+    stars = [];
+    const count = 95;
+    for (let i = 0; i < count; i++) {
+      stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.6 + 0.4,
+        alpha: Math.random() * 0.8 + 0.2,
+        twinkleSpeed: Math.random() * 0.02 + 0.008,
+        speedY: Math.random() * 0.18 + 0.05
+      });
+    }
+  }
+
+  function spawnShootingStar() {
+    shootingStars.push({
+      x: Math.random() * canvas.width * 0.85,
+      y: Math.random() * canvas.height * 0.35,
+      len: Math.random() * 55 + 35,
+      vx: Math.random() * 5 + 4,
+      vy: Math.random() * 3 + 2,
+      life: 1
+    });
+  }
+
+  function launchFireworkBurst(x, y) {
+    playChime(880, 0.45, 'sine');
+    const colors = ['#fbbf24', '#f472b6', '#38bdf8', '#a78bfa', '#34d399', '#fef08a'];
+    for (let i = 0; i < 42; i++) {
+      const angle = (Math.PI * 2 * i) / 42 + (Math.random() - 0.5) * 0.2;
+      const speed = Math.random() * 3.8 + 1.4;
+      fireworkParticles.push({
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        color: colors[i % colors.length],
+        alpha: 1,
+        size: Math.random() * 2.5 + 1.5
+      });
+    }
+  }
+
+  function animateCosmos() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Draw Twinkling Stars
+    for (let s of stars) {
+      s.alpha += s.twinkleSpeed;
+      if (s.alpha > 1 || s.alpha < 0.2) s.twinkleSpeed *= -1;
+      s.y += warpSpeed ? s.speedY * 26 : s.speedY;
+      if (s.y > canvas.height) {
+        s.y = 0;
+        s.x = Math.random() * canvas.width;
+      }
+
+      ctx.beginPath();
+      if (warpSpeed) {
+        ctx.strokeStyle = `rgba(224, 242, 254, ${s.alpha})`;
+        ctx.lineWidth = s.r;
+        ctx.moveTo(s.x, s.y);
+        ctx.lineTo(s.x, s.y - 18);
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = `rgba(255, 255, 255, ${s.alpha})`;
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Occasional Shooting Star
+    if (Math.random() < 0.012 && shootingStars.length < 2) {
+      spawnShootingStar();
+    }
+    for (let i = shootingStars.length - 1; i >= 0; i--) {
+      const st = shootingStars[i];
+      st.x += st.vx;
+      st.y += st.vy;
+      st.life -= 0.022;
+      if (st.life <= 0) {
+        shootingStars.splice(i, 1);
+        continue;
+      }
+      const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.len, st.y - st.len * 0.6);
+      grad.addColorStop(0, `rgba(254, 240, 138, ${st.life})`);
+      grad.addColorStop(1, 'rgba(254, 240, 138, 0)');
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(st.x, st.y);
+      ctx.lineTo(st.x - st.len, st.y - st.len * 0.6);
+      ctx.stroke();
+    }
+
+    // Celebration Fireworks Particles
+    for (let i = fireworkParticles.length - 1; i >= 0; i--) {
+      const p = fireworkParticles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.04;
+      p.alpha -= 0.015;
+      if (p.alpha <= 0) {
+        fireworkParticles.splice(i, 1);
+        continue;
+      }
+      ctx.globalAlpha = p.alpha;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+
+    requestAnimationFrame(animateCosmos);
+  }
+
+  // =========================================================================
+  // 2. GENTLE WEB AUDIO COSMIC CHIMES (NO EXTERNAL AUDIO URLS)
+  // =========================================================================
+  let soundEnabled = true;
+  let audioCtx = null;
+
+  function playChime(freq = 523.25, duration = 0.28, type = 'sine') {
+    if (!soundEnabled) return;
+    try {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    } catch (e) {}
+  }
+
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    document.getElementById('btn-sound').textContent = soundEnabled ? '🔊' : '🔇';
+    if (soundEnabled) playChime(659.25, 0.2);
+  }
+
+  // =========================================================================
+  // 3. STAGE NAVIGATION, WARP TRANSITIONS & JULLU GUIDE
+  // =========================================================================
+  let currentStage = 0;
+  let introStep = 0;
+  const completedStops = new Set();
+
+  const introLines = [
+    "Tap the little fireball to begin ✨",
+    "Surprise, Vava! It's me, Jullu 🤭",
+    "I made you a whole galaxy for your birthday 🎂",
+    "Come on, I'll show you around! 🚀"
+  ];
+
+  const horizonThemes = [
+    "background: radial-gradient(circle at 50% 15%, #6d28d9 0%, #3b1778 45%, #160933 85%); box-shadow: 0 -14px 45px rgba(139, 92, 246, 0.45);",
+    "background: radial-gradient(circle at 50% 15%, #4f46e5 0%, #2e1065 45%, #0f0726 85%); box-shadow: 0 -14px 45px rgba(99, 102, 241, 0.4);",
+    "background: radial-gradient(circle at 50% 15%, #d97706 0%, #581c87 50%, #160933 85%); box-shadow: 0 -14px 45px rgba(251, 191, 36, 0.35);",
+    "background: radial-gradient(circle at 50% 15%, #0d9488 0%, #1e1b4b 50%, #090818 85%); box-shadow: 0 -14px 45px rgba(45, 212, 191, 0.35);",
+    "background: radial-gradient(circle at 50% 15%, #64748b 0%, #1e1b4b 55%, #090818 85%); box-shadow: 0 -14px 45px rgba(148, 163, 184, 0.35);",
+    "background: radial-gradient(circle at 50% 15%, #db2777 0%, #4c1d95 50%, #130729 85%); box-shadow: 0 -14px 45px rgba(244, 114, 182, 0.4);"
+  ];
+
+  function advanceIntroSpeech() {
+    introStep++;
+    playChime(523.25 + introStep * 90, 0.25);
+    if (introStep < introLines.length) {
+      document.getElementById('intro-speech-text').textContent = introLines[introStep];
+      if (introStep === introLines.length - 1) {
+        document.getElementById('intro-tap-hint').textContent = "🚀 Tap once more to launch!";
+      }
+    } else {
+      goToStage(1);
+    }
+  }
+
+  function goToStage(stageIndex) {
+    playChime(659.25, 0.3);
+    warpSpeed = true;
+    setTimeout(() => { warpSpeed = false; }, 520);
+
+    document.querySelectorAll('.stage-view').forEach((el, idx) => {
+      if (idx === stageIndex) el.classList.add('active');
+      else el.classList.remove('active');
+    });
+
+    currentStage = stageIndex;
+    const backBtn = document.getElementById('btn-back-map');
+    if (backBtn) {
+      if (stageIndex >= 2) backBtn.classList.remove('hidden');
+      else backBtn.classList.add('hidden');
+    }
+
+    const horizon = document.getElementById('horizon-planet');
+    if (horizon && horizonThemes[stageIndex]) {
+      horizon.setAttribute('style', horizonThemes[stageIndex]);
+    }
+
+    document.querySelectorAll('#progress-dots span').forEach((dot, idx) => {
+      if (idx === stageIndex) {
+        dot.className = 'h-1.5 w-5 rounded-full bg-amber-400 transition-all';
+      } else {
+        dot.className = 'h-1.5 w-1.5 rounded-full bg-white/25 transition-all';
+      }
+    });
+  }
+
+  function completeStopAndReturn(stageIndex) {
+    completedStops.add(stageIndex);
+    const checkEl = document.getElementById(`check-${stageIndex}`);
+    if (checkEl) checkEl.classList.remove('hidden');
+
+    const guide = document.getElementById('map-guide-text');
+    if (guide) {
+      if (!completedStops.has(3)) {
+        guide.innerHTML = `Next stop: <span class="text-teal-300 font-bold">Note Nebula</span>! Three cosmic secrets await 🔮`;
+      } else if (!completedStops.has(4)) {
+        guide.innerHTML = `Okay, this one's special ✨ Tap <span class="text-indigo-200 font-bold">Memory Moon</span> 🌙`;
+      } else if (!completedStops.has(5)) {
+        guide.innerHTML = `Last stop! Saved the best for <span class="text-pink-300 font-bold">Cake Planet</span> 🎂`;
+      } else {
+        guide.innerHTML = `You explored the whole galaxy, Vava! Revisit any planet anytime ✨`;
+      }
+    }
+
+    goToStage(1);
+  }
+
+  // =========================================================================
+  // 4. STAGE 2: LUCKY ORBIT — 12-SIGN ZODIAC WHEEL (LANDS ON SAGITTARIUS)
+  // =========================================================================
+  const zodiacSigns = [
+    { symbol: '♐', name: 'SAGITTARIUS', color: '#f59e0b' },
+    { symbol: '♑', name: 'CAPRICORN', color: '#4c1d95' },
+    { symbol: '♒', name: 'AQUARIUS', color: '#1e3a8a' },
+    { symbol: '♓', name: 'PISCES', color: '#312e81' },
+    { symbol: '♈', name: 'ARIES', color: '#581c87' },
+    { symbol: '♉', name: 'TAURUS', color: '#1e1b4b' },
+    { symbol: '♊', name: 'GEMINI', color: '#4338ca' },
+    { symbol: '♋', name: 'CANCER', color: '#3b0764' },
+    { symbol: '♌', name: 'LEO', color: '#6d28d9' },
+    { symbol: '♍', name: 'VIRGO', color: '#1e293b' },
+    { symbol: '♎', name: 'LIBRA', color: '#4c1d95' },
+    { symbol: '♏', name: 'SCORPIO', color: '#311042' }
+  ];
+
+  let wheelSpun = false;
+
+  function buildZodiacWheel() {
+    const svg = document.getElementById('zodiac-wheel');
+    if (!svg) return;
+    svg.innerHTML = '';
+    const cx = 110, cy = 110, r = 102;
+    const sliceAngle = 360 / zodiacSigns.length;
+
+    zodiacSigns.forEach((sign, i) => {
+      const startDeg = -90 - sliceAngle / 2 + i * sliceAngle;
+      const endDeg = startDeg + sliceAngle;
+      const startRad = (Math.PI / 180) * startDeg;
+      const endRad = (Math.PI / 180) * endDeg;
+
+      const x1 = cx + r * Math.cos(startRad);
+      const y1 = cy + r * Math.sin(startRad);
+      const x2 = cx + r * Math.cos(endRad);
+      const y2 = cy + r * Math.sin(endRad);
+
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', `M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 0 1 ${x2} ${y2} Z`);
+      path.setAttribute('fill', sign.color);
+      path.setAttribute('stroke', 'rgba(251, 191, 36, 0.35)');
+      path.setAttribute('stroke-width', '1.2');
+      svg.appendChild(path);
+
+      const midRad = (Math.PI / 180) * (startDeg + sliceAngle / 2);
+      const tx = cx + (r * 0.72) * Math.cos(midRad);
+      const ty = cy + (r * 0.72) * Math.sin(midRad);
+
+      const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      text.setAttribute('x', tx);
+      text.setAttribute('y', ty);
+      text.setAttribute('fill', i === 0 ? '#0f172a' : '#fef3c7');
+      text.setAttribute('font-size', '14');
+      text.setAttribute('font-weight', 'bold');
+      text.setAttribute('text-anchor', 'middle');
+      text.setAttribute('dominant-baseline', 'central');
+      text.textContent = sign.symbol;
+      svg.appendChild(text);
+    });
+  }
+
+  function spinZodiacWheel() {
+    if (wheelSpun) return;
+    wheelSpun = true;
+    playChime(587.33, 0.4, 'triangle');
+
+    const wheel = document.getElementById('zodiac-wheel');
+    // Starts at 180deg (Gemini) and spins 5.5 rotations to 2160deg (Sagittarius)
+    wheel.style.transform = 'rotate(2160deg)';
+
+    setTimeout(() => {
+      playChime(880, 0.45);
+      document.getElementById('wheel-container').classList.add('hidden');
+      document.getElementById('zodiac-result-card').classList.remove('hidden');
+      completedStops.add(2);
+      const check2 = document.getElementById('check-2');
+      if (check2) check2.classList.remove('hidden');
+    }, 4300);
+  }
+
+  // =========================================================================
+  // 5. STAGE 3: NOTE NEBULA — PERSONALISED ASTROLOGY TREASURE COLLECTION
+  // =========================================================================
+  const mainTreasures = [
+    {
+      id: 'archer-stone',
+      title: "THE ARCHER'S STONE 🏹",
+      category: "HER BIRTH SIGN",
+      text: "Your Sagittarius Sun is ruled by Jupiter, the planet of expansion. Your cosmic theme? Never stop exploring. Your biggest adventures begin outside your comfort zone.",
+      glowClass: "treasure-unlocked-turquoise",
+      badgeStyle: "bg-teal-400/20 text-teal-200 border-teal-400/40",
+      gemSvg: `
+        <svg viewBox="0 0 80 80" class="w-12 h-12 shrink-0 drop-shadow-[0_0_14px_rgba(45,212,191,0.85)]">
+          <defs>
+            <linearGradient id="turqGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#99f6e4" />
+              <stop offset="45%" stop-color="#14b8a6" />
+              <stop offset="100%" stop-color="#0f766e" />
+            </linearGradient>
+          </defs>
+          <polygon points="40,6 66,24 60,62 40,74 20,62 14,24" fill="url(#turqGrad)" stroke="#ccfbf1" stroke-width="1.8" />
+          <polygon points="40,6 54,26 40,42 26,26" fill="#ccfbf1" opacity="0.55" />
+          <polygon points="26,26 40,42 20,62 14,24" fill="#0d9488" opacity="0.55" />
+          <polygon points="54,26 66,24 60,62 40,42" fill="#115e59" opacity="0.65" />
+          <circle cx="31" cy="20" r="2.2" fill="#ffffff" />
+        </svg>`
+    },
+    {
+      id: 'moonlit-secret',
+      title: "THE MOONLIT SECRET 🌙",
+      category: "HER EMOTIONAL WORLD",
+      text: "Your Gemini Moon brings endless curiosity, sharp wit and an ever-active mind—born on a Full Moon date opposite your Sagittarius Sun.",
+      glowClass: "treasure-unlocked-moonstone",
+      badgeStyle: "bg-sky-400/20 text-sky-200 border-sky-300/40",
+      gemSvg: `
+        <svg viewBox="0 0 80 80" class="w-12 h-12 shrink-0 drop-shadow-[0_0_15px_rgba(147,197,253,0.9)]">
+          <defs>
+            <radialGradient id="moonstoneGrad" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="40%" stop-color="#bae6fd" />
+              <stop offset="75%" stop-color="#a78bfa" />
+              <stop offset="100%" stop-color="#312e81" />
+            </radialGradient>
+          </defs>
+          <ellipse cx="40" cy="40" rx="24" ry="30" fill="url(#moonstoneGrad)" stroke="#e0f2fe" stroke-width="1.8" />
+          <path d="M26 24 Q40 16 52 28" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.8" />
+          <circle cx="32" cy="27" r="3" fill="#ffffff" opacity="0.9" />
+        </svg>`
+    },
+    {
+      id: 'jupiter-gift',
+      title: "THE JUPITER GIFT ✨",
+      category: "HER COSMIC REMINDER",
+      text: "Jupiter is your ruling planet. Let 2027 be the year you stop underestimating your potential—dream wildly, and give your dreams a deadline.",
+      glowClass: "treasure-unlocked-citrine",
+      badgeStyle: "bg-amber-400/20 text-amber-200 border-amber-300/45",
+      gemSvg: `
+        <svg viewBox="0 0 80 80" class="w-12 h-12 shrink-0 drop-shadow-[0_0_15px_rgba(251,191,36,0.9)]">
+          <defs>
+            <linearGradient id="citrineGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fef9c3" />
+              <stop offset="45%" stop-color="#fbbf24" />
+              <stop offset="100%" stop-color="#b45309" />
+            </linearGradient>
+          </defs>
+          <polygon points="40,6 68,40 40,74 12,40" fill="url(#citrineGrad)" stroke="#fef08a" stroke-width="1.8" />
+          <polygon points="40,18 56,40 40,62 24,40" fill="#fef9c3" opacity="0.5" />
+          <line x1="40" y1="6" x2="40" y2="74" stroke="#fffbeb" stroke-width="1" opacity="0.5" />
+          <line x1="12" y1="40" x2="68" y2="40" stroke="#fffbeb" stroke-width="1" opacity="0.5" />
+          <circle cx="33" cy="27" r="2.2" fill="#ffffff" />
+        </svg>`
+    }
+  ];
+
+  const bonusAstrologyRelics = [
+    {
+      icon: "🔥🌬️",
+      title: "The Double-Sided Flame",
+      subtitle: "Sagittarius Sun · Gemini Moon",
+      meaning: "An explorer's heart paired with a storyteller's fast, curious mind—you crave freedom and great conversations."
+    },
+    {
+      icon: "🦂🔮",
+      title: "The Mystery Seeker",
+      subtitle: "Jupiter in Scorpio",
+      meaning: "Sharp intuition and a love for psychology, mysteries, and reading between the lines."
+    },
+    {
+      icon: "🏹🐂",
+      title: "The Golden Archer",
+      subtitle: "Sagittarius Fire · Taurus Mars",
+      meaning: "Big, bold dreams backed by quiet determination—once you lock onto a goal, you see it through."
+    },
+    {
+      icon: "7️⃣✨",
+      title: "The Cosmic Number",
+      subtitle: "Life Path 7",
+      meaning: "The Seeker—observant, analytical, witty, and never satisfied with surface-level answers."
+    },
+    {
+      icon: "🐓🌿",
+      title: "The Wood Rooster",
+      subtitle: "Chinese Zodiac 2005",
+      meaning: "Expressive, fiercely loyal to your inner circle, and effortlessly original."
+    }
+  ];
+
+  const unlockedMainSecrets = new Set();
+  const openedBonusRelics = new Set();
+
+  function renderNoteNebula() {
+    const mainList = document.getElementById('main-treasures-list');
+    mainList.innerHTML = '';
+
+    mainTreasures.forEach((item, idx) => {
+      const isUnlocked = unlockedMainSecrets.has(idx);
+      const card = document.createElement('div');
+      card.onclick = () => toggleMainTreasure(idx);
+      card.className = `treasure-card rounded-2xl p-3.5 cursor-pointer relative overflow-hidden ${isUnlocked ? item.glowClass : ''}`;
+
+      card.innerHTML = `
+        <div class="flex items-center gap-3">
+          <div class="relative flex items-center justify-center">
+            ${item.gemSvg}
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded-full border text-[9px] font-bold tracking-widest uppercase ${item.badgeStyle}">
+                ${item.category}
+              </span>
+              <span class="text-[10px] font-semibold ${isUnlocked ? 'text-emerald-300' : 'text-amber-300 animate-pulse'}">
+                ${isUnlocked ? '✦ Unlocked' : 'Tap to reveal ✨'}
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-[15px] text-white tracking-wide mt-1">
+              ${item.title}
+            </h3>
+            ${isUnlocked
+              ? `<p class="text-[12.5px] text-indigo-100/95 leading-relaxed mt-1.5 font-normal">${item.text}</p>`
+              : `<p class="text-[11px] text-indigo-300/70 mt-1">Sealed cosmic treasure · tap to open</p>`
+            }
+          </div>
+        </div>
+      `;
+      mainList.appendChild(card);
+    });
+
+    const bonusList = document.getElementById('bonus-relics-list');
+    bonusList.innerHTML = '';
+
+    bonusAstrologyRelics.forEach((relic, idx) => {
+      const isOpen = openedBonusRelics.has(idx);
+      const card = document.createElement('div');
+      card.onclick = () => toggleBonusRelic(idx);
+      card.className = `treasure-card rounded-2xl px-3.5 py-2.5 cursor-pointer ${isOpen ? 'border-amber-300/50' : ''}`;
+
+      card.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="text-base shrink-0">${relic.icon}</span>
+            <div class="min-w-0">
+              <h4 class="font-display font-bold text-[13px] text-white truncate">${relic.title}</h4>
+              <p class="text-[10.5px] text-sky-300/90 truncate">${relic.subtitle}</p>
+            </div>
+          </div>
+          <span class="text-[11px] font-bold text-amber-300 shrink-0">${isOpen ? '▲' : '▼'}</span>
+        </div>
+        ${isOpen ? `
+          <p class="mt-2 pt-2 border-t border-white/10 text-[12px] text-indigo-100/90 leading-relaxed">
+            ${relic.meaning}
+          </p>
+        ` : ''}
+      `;
+      bonusList.appendChild(card);
+    });
+
+    document.getElementById('secrets-counter-pill').textContent = `${unlockedMainSecrets.size} / 3 Secrets Unlocked`;
+  }
+
+  function toggleMainTreasure(idx) {
+    playChime(640 + idx * 110, 0.35, 'triangle');
+    if (unlockedMainSecrets.has(idx)) {
+      unlockedMainSecrets.delete(idx);
+    } else {
+      unlockedMainSecrets.add(idx);
+    }
+    renderNoteNebula();
+  }
+
+  function toggleBonusRelic(idx) {
+    playChime(580 + idx * 55, 0.25);
+    if (openedBonusRelics.has(idx)) {
+      openedBonusRelics.delete(idx);
+    } else {
+      openedBonusRelics.add(idx);
+    }
+    renderNoteNebula();
+  }
+
+  // =========================================================================
+  // 6. STAGE 4: MEMORY MOON (5 REAL PHOTOGRAPHS & EXACT PERSONAL CAPTIONS)
+  // =========================================================================
+  const defaultMemories = [
+    {
+      id: 0,
+      file: "./photo1.jpg",
+      title: "Photo 1 · Peace Pose",
+      caption: "fav photo of all time 🤭",
+      svgArt: `
+        <svg viewBox="0 0 320 340" class="w-full h-full bg-gradient-to-b from-rose-100 via-pink-100 to-rose-200">
+          <!-- Soft Bedroom & Curtain Backdrop -->
+          <rect x="0" y="0" width="320" height="340" fill="#e7d8d5" />
+          <path d="M220 0 L320 0 L320 340 L240 340 Z" fill="#d6c5c2" />
+          <!-- Hair & Portrait -->
+          <ellipse cx="145" cy="145" rx="76" ry="88" fill="#2b2121" />
+          <ellipse cx="145" cy="155" rx="56" ry="66" fill="#f3cfb6" />
+          <!-- Eyes & Smile -->
+          <ellipse cx="124" cy="148" rx="7" ry="5.5" fill="#231717" />
+          <ellipse cx="166" cy="146" rx="7" ry="5.5" fill="#231717" />
+          <circle cx="122" cy="146" r="2" fill="#ffffff" />
+          <circle cx="164" cy="144" r="2" fill="#ffffff" />
+          <path d="M130 176 Q146 188 164 174" stroke="#c97a7e" stroke-width="3.5" fill="none" stroke-linecap="round" />
+          <!-- Sweater -->
+          <path d="M72 225 Q145 210 218 225 L235 340 L55 340 Z" fill="#a8998c" />
+          <path d="M82 260 Q145 250 208 260" stroke="#c96a5b" stroke-width="6" stroke-dasharray="6 5" fill="none" />
+          <!-- Cute 2-Finger Peace Pose -->
+          <g transform="translate(198, 185) rotate(8)">
+            <rect x="4" y="0" width="13" height="52" rx="6.5" fill="#f3cfb6" stroke="#d5a88c" stroke-width="1.5" transform="rotate(-14 10 52)" />
+            <rect x="22" y="0" width="13" height="52" rx="6.5" fill="#f3cfb6" stroke="#d5a88c" stroke-width="1.5" transform="rotate(14 28 52)" />
+            <rect x="2" y="45" width="38" height="36" rx="14" fill="#f3cfb6" stroke="#d5a88c" stroke-width="1.5" />
+          </g>
+          <!-- White Snapchat Heart on Forehead -->
+          <text x="145" y="96" text-anchor="middle" font-size="22" fill="#ffffff">🤍</text>
+        </svg>`
+    },
+    {
+      id: 1,
+      file: "./photo2.jpg",
+      title: "Photo 2 · Red-Lit Selfie",
+      caption: "hehehe 🥂",
+      svgArt: `
+        <svg viewBox="0 0 320 260" class="w-full h-full">
+          <defs>
+            <linearGradient id="redPartyGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#991b1b" />
+              <stop offset="50%" stop-color="#dc2626" />
+              <stop offset="100%" stop-color="#450a0a" />
+            </linearGradient>
+          </defs>
+          <rect width="320" height="260" fill="url(#redPartyGrad)" />
+          <!-- Left Sister with Glasses & Saree -->
+          <circle cx="96" cy="115" r="52" fill="#f87171" />
+          <path d="M35 170 Q96 155 155 180 L165 260 L25 260 Z" fill="#fb923c" />
+          <rect x="58" y="102" width="32" height="20" rx="5" fill="none" stroke="#18181b" stroke-width="3.5" />
+          <rect x="98" y="102" width="32" height="20" rx="5" fill="none" stroke="#18181b" stroke-width="3.5" />
+          <circle cx="94" cy="86" r="3" fill="#18181b" />
+          <ellipse cx="94" cy="142" rx="13" ry="8" fill="#b91c1c" />
+          <!-- Right Sister Silly Pout -->
+          <circle cx="222" cy="122" r="56" fill="#fca5a5" opacity="0.85" />
+          <circle cx="222" cy="88" r="3" fill="#18181b" />
+          <circle cx="202" cy="108" r="5" fill="#18181b" />
+          <circle cx="242" cy="108" r="5" fill="#18181b" />
+          <ellipse cx="222" cy="148" rx="15" ry="9" fill="#991b1b" />
+        </svg>`
+    },
+    {
+      id: 2,
+      file: "./photo3.jpg",
+      title: "Photo 3 · Moody B&W",
+      caption: "that's a cute photo 🪄",
+      svgArt: `
+        <svg viewBox="0 0 320 300" class="w-full h-full">
+          <defs>
+            <linearGradient id="bwMoodGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#3f3f46" />
+              <stop offset="55%" stop-color="#27272a" />
+              <stop offset="100%" stop-color="#18181b" />
+            </linearGradient>
+          </defs>
+          <rect width="320" height="300" fill="url(#bwMoodGrad)" />
+          <!-- Background Sister Silhouette -->
+          <ellipse cx="215" cy="135" rx="58" ry="70" fill="#d4d4d8" opacity="0.85" />
+          <!-- Foreground Sister with Round Glasses -->
+          <ellipse cx="122" cy="165" rx="64" ry="74" fill="#e4e4e7" />
+          <circle cx="106" cy="150" r="20" fill="none" stroke="#18181b" stroke-width="4" />
+          <circle cx="152" cy="162" r="20" fill="none" stroke="#18181b" stroke-width="4" />
+          <line x1="126" y1="154" x2="132" y2="157" stroke="#18181b" stroke-width="4" />
+          <circle cx="106" cy="150" r="5" fill="#18181b" />
+          <circle cx="152" cy="162" r="5" fill="#18181b" />
+          <path d="M40 220 Q120 195 180 265 L180 300 L40 300 Z" fill="#fafafa" opacity="0.9" />
+        </svg>`
+    },
+    {
+      id: 3,
+      file: "./photo4.jpg",
+      title: "Photo 4 · Childhood Throwback",
+      caption: "babulluluuuu 😭",
+      svgArt: `
+        <svg viewBox="0 0 320 340" class="w-full h-full bg-amber-100">
+          <!-- Classic Wooden Showcase & CRT TV -->
+          <rect x="0" y="0" width="320" height="150" fill="#78350f" />
+          <rect x="105" y="42" width="110" height="78" rx="6" fill="#94a3b8" stroke="#cbd5e1" stroke-width="5" />
+          <rect x="120" y="54" width="80" height="54" fill="#1e293b" />
+          <rect x="0" y="150" width="320" height="190" fill="#d6b88d" />
+          <!-- Older Sister Standing in Lime Green Dress -->
+          <circle cx="205" cy="112" r="28" fill="#b45309" />
+          <path d="M168 145 L242 145 L256 235 L154 235 Z" fill="#84cc16" stroke="#bef264" stroke-width="2" />
+          <rect x="182" y="235" width="14" height="58" rx="6" fill="#b45309" />
+          <rect x="214" y="235" width="14" height="58" rx="6" fill="#b45309" />
+          <!-- Baby Sister Sitting in White Dress -->
+          <circle cx="105" cy="208" r="23" fill="#c26d2d" />
+          <path d="M76 232 L134 232 L142 282 L68 282 Z" fill="#fef9c3" />
+        </svg>`
+    },
+    {
+      id: 4,
+      file: "./photo5.jpg",
+      title: "Photo 5 · Hydration Check",
+      caption: "stay hydrated guyss 😌",
+      svgArt: `
+        <svg viewBox="0 0 320 340" class="w-full h-full bg-gradient-to-b from-stone-300 to-amber-100">
+          <!-- Blue Wardrobe Behind -->
+          <rect x="160" y="125" width="115" height="165" fill="#1e3a8a" />
+          <!-- Portrait -->
+          <circle cx="145" cy="108" r="36" fill="#d99b66" />
+          <!-- Clout White Rim Sunglasses -->
+          <ellipse cx="130" cy="104" rx="15" ry="10" fill="#09090b" stroke="#ffffff" stroke-width="3.5" />
+          <ellipse cx="162" cy="104" rx="15" ry="10" fill="#09090b" stroke="#ffffff" stroke-width="3.5" />
+          <line x1="145" y1="104" x2="147" y2="104" stroke="#ffffff" stroke-width="3.5" />
+          <!-- Heart Crown Filter -->
+          <text x="145" y="64" text-anchor="middle" font-size="18">💜❤️💛💚</text>
+          <!-- White Top & Light Blue Jeans -->
+          <rect x="98" y="146" width="92" height="96" rx="18" fill="#f8fafc" />
+          <rect x="95" y="240" width="98" height="100" rx="10" fill="#60a5fa" />
+          <!-- Iconic Blue Water Bottle -->
+          <rect x="212" y="132" width="36" height="82" rx="10" fill="#0284c7" stroke="#bae6fd" stroke-width="2.5" />
+          <rect x="220" y="118" width="20" height="14" rx="4" fill="#0369a1" />
+        </svg>`
+    }
+  ];
+
+  // Persist user-uploaded photos in localStorage so real screenshots stay saved across refreshes
+  let savedPhotos = {};
+  try {
+    savedPhotos = JSON.parse(localStorage.getItem('vava_galaxy_photos') || '{}');
+  } catch (e) {
+    savedPhotos = {};
+  }
+
+  let currentLightboxIdx = 0;
+
+  function renderConstellation() {
+    const albumContainer = document.getElementById('memory-album-scroll');
+    if (!albumContainer) return;
+    albumContainer.innerHTML = '';
+
+    defaultMemories.forEach((mem, idx) => {
+      const card = document.createElement('div');
+      card.onclick = () => openMemoryCard(idx);
+      card.style.animationDelay = `${idx * 90}ms`;
+      card.className = 'memory-album-card rounded-3xl p-3 cursor-pointer relative overflow-hidden group';
+
+      const imgSrc = savedPhotos[idx] || mem.file;
+      const photoMediaHtml = `
+        <img src="${imgSrc}" alt="${mem.caption}"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+             class="w-full max-h-72 object-contain mx-auto rounded-2xl bg-slate-950/60" />
+        <div style="display:none;" class="w-full h-60 rounded-2xl overflow-hidden">${mem.svgArt}</div>
+      `;
+
+      card.innerHTML = `
+        <!-- Subtle Corner Sparkles -->
+        <span class="absolute top-2.5 right-3 text-[11px] text-amber-300/75 pointer-events-none">✦</span>
+        <div class="relative rounded-2xl overflow-hidden border border-white/10 bg-slate-950/50">
+          ${photoMediaHtml}
+          <span class="absolute bottom-2 right-2 px-2.5 py-0.5 rounded-full bg-slate-950/75 border border-white/15 text-[10px] font-bold text-sky-200 backdrop-blur-md">
+            ${idx + 1} / 5 · Tap to enlarge
+          </span>
+        </div>
+        <p class="text-center font-semibold text-sm text-white mt-2.5 pb-0.5 tracking-wide">
+          ${mem.caption}
+        </p>
+      `;
+      albumContainer.appendChild(card);
+    });
+
+    const moonCounter = document.getElementById('memory-moon-counter');
+    if (moonCounter) {
+      moonCounter.textContent = `5 / 5 Memories`;
+    }
+  }
+
+  function openMemoryCard(idx) {
+    playChime(698.46, 0.3);
+    currentLightboxIdx = idx;
+    const mem = defaultMemories[idx];
+    const slot = document.getElementById('memory-photo-slot');
+    const imgSrc = savedPhotos[idx] || mem.file;
+
+    slot.innerHTML = `
+      <img src="${imgSrc}" alt="${mem.caption}"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+           class="w-full max-h-[52dvh] object-contain" />
+      <div style="display:none;" class="w-full h-72">${mem.svgArt}</div>
+    `;
+
+    document.getElementById('lightbox-index-badge').textContent = `Memory ${idx + 1} of 5`;
+    document.getElementById('memory-caption-text').textContent = mem.caption;
+    document.getElementById('memory-modal').classList.remove('hidden');
+  }
+
+  function stepMemoryLightbox(delta) {
+    const nextIdx = (currentLightboxIdx + delta + defaultMemories.length) % defaultMemories.length;
+    openMemoryCard(nextIdx);
+  }
+
+  function closeMemoryModal() {
+    document.getElementById('memory-modal').classList.add('hidden');
+  }
+
+  // Photo Manager Modal (Lets user attach their 5 real screenshots in exact order)
+  function openPhotoManager() {
+    const list = document.getElementById('photo-slots-list');
+    list.innerHTML = '';
+
+    defaultMemories.forEach((mem, idx) => {
+      const hasPhoto = Boolean(savedPhotos[idx]);
+      const row = document.createElement('div');
+      row.className = 'flex items-center justify-between gap-3 bg-white/5 border border-white/10 rounded-2xl p-2.5';
+      row.innerHTML = `
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-12 h-12 rounded-xl overflow-hidden bg-slate-800 shrink-0 flex items-center justify-center border border-white/15">
+            ${hasPhoto ? `<img src="${savedPhotos[idx]}" class="w-full h-full object-cover" />` : `<span class="text-sm font-extrabold text-amber-300">#${idx + 1}</span>`}
+          </div>
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-white truncate">${mem.title}</p>
+            <p class="text-[11px] text-amber-300 truncate">${mem.caption}</p>
+          </div>
+        </div>
+        <label class="px-3 py-1.5 rounded-full ${hasPhoto ? 'bg-emerald-400/20 text-emerald-300 border border-emerald-400/40' : 'bg-amber-400 text-slate-950'} text-[11px] font-extrabold cursor-pointer shrink-0">
+          ${hasPhoto ? '✓ Change' : '+ Add'}
+          <input type="file" accept="image/*" class="hidden" onchange="uploadSingleMemory(event, ${idx})" />
+        </label>
+      `;
+      list.appendChild(row);
+    });
+
+    document.getElementById('photo-manager-modal').classList.remove('hidden');
+  }
+
+  function closePhotoManager() {
+    document.getElementById('photo-manager-modal').classList.add('hidden');
+    renderConstellation();
+  }
+
+  function compressAndSaveImage(file, idx, callback) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = new Image();
+      img.onload = function() {
+        const tempCanvas = document.createElement('canvas');
+        const maxDim = 900;
+        let w = img.width, h = img.height;
+        if (w > maxDim || h > maxDim) {
+          if (w > h) { h = (h * maxDim) / w; w = maxDim; }
+          else { w = (w * maxDim) / h; h = maxDim; }
+        }
+        tempCanvas.width = w;
+        tempCanvas.height = h;
+        tempCanvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        const dataUrl = tempCanvas.toDataURL('image/jpeg', 0.86);
+        savedPhotos[idx] = dataUrl;
+        try {
+          localStorage.setItem('vava_galaxy_photos', JSON.stringify(savedPhotos));
+        } catch (err) {}
+        if (callback) callback();
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function uploadSingleMemory(event, idx) {
+    const file = event.target.files[0];
+    if (!file) return;
+    compressAndSaveImage(file, idx, () => {
+      openPhotoManager();
+      renderConstellation();
+      updatePhotoBadge();
+      playChime(784, 0.25);
+    });
+  }
+
+  function handleBulkUpload(event) {
+    const files = Array.from(event.target.files || []).slice(0, 5);
+    if (!files.length) return;
+    let done = 0;
+    files.forEach((f, idx) => {
+      compressAndSaveImage(f, idx, () => {
+        done++;
+        if (done === files.length) {
+          openPhotoManager();
+          renderConstellation();
+          updatePhotoBadge();
+          playChime(880, 0.35);
+        }
+      });
+    });
+  }
+
+  function updatePhotoBadge() {
+    const count = Object.keys(savedPhotos).length;
+    const badge = document.getElementById('photo-badge-label');
+    badge.textContent = count > 0 ? `${count}/5 Real Photos` : '5 Memories';
+  }
+
+  // =========================================================================
+  // 7. STAGE 5: WAX-SEALED LETTER & 3-2-1 CANDLE BLOWOUT FINALE
+  // =========================================================================
+  function openBirthdayEnvelope() {
+    playChime(659.25, 0.4);
+    document.getElementById('closed-envelope-box').classList.add('hidden');
+    document.getElementById('opened-letter-box').classList.remove('hidden');
+  }
+
+  function showBirthdayCakeStage() {
+    playChime(784, 0.35);
+    document.getElementById('cake-letter-view').classList.add('hidden');
+    document.getElementById('cake-wish-view').classList.remove('hidden');
+  }
+
+  function startCandleCountdown() {
+    const btn = document.getElementById('btn-blow-candles');
+    const countdownEl = document.getElementById('countdown-display');
+    btn.disabled = true;
+    btn.classList.add('opacity-60');
+    countdownEl.classList.remove('hidden');
+
+    let count = 3;
+    countdownEl.textContent = count;
+    playChime(523.25, 0.2);
+
+    const timer = setInterval(() => {
+      count--;
+      if (count > 0) {
+        countdownEl.textContent = count;
+        playChime(587.33 + (3 - count) * 80, 0.2);
+      } else {
+        clearInterval(timer);
+        countdownEl.classList.add('hidden');
+        triggerGrandFinale();
+      }
+    }, 900);
+  }
+
+  function triggerGrandFinale() {
+    // Extinguish all 3 flames
+    document.querySelectorAll('#cake-flames path').forEach(f => f.classList.add('flame-out'));
+
+    // Hide prompt & show finale banner
+    document.getElementById('cake-header').classList.add('hidden');
+    document.getElementById('btn-blow-candles').classList.add('hidden');
+    document.getElementById('finale-banner').classList.remove('hidden');
+    document.getElementById('finale-quote-card').classList.remove('hidden');
+    document.getElementById('btn-replay-galaxy').classList.remove('hidden');
+
+    completedStops.add(5);
+    const badge = document.getElementById('check-5');
+    if (badge) badge.classList.remove('hidden');
+
+    // Launch celebratory fireworks bursts across the sky
+    const w = canvas.width;
+    const h = canvas.height;
+    launchFireworkBurst(w * 0.3, h * 0.25);
+    setTimeout(() => launchFireworkBurst(w * 0.72, h * 0.22), 350);
+    setTimeout(() => launchFireworkBurst(w * 0.5, h * 0.18), 700);
+    setTimeout(() => launchFireworkBurst(w * 0.28, h * 0.32), 1150);
+    setTimeout(() => launchFireworkBurst(w * 0.75, h * 0.3), 1500);
+  }
+
+  function replayFullGalaxy() {
+    // Reset intro & cake states
+    introStep = 0;
+    document.getElementById('intro-speech-text').textContent = "Tap the little fireball to begin ✨";
+    document.getElementById('intro-tap-hint').textContent = "👆 Tap Jullu to continue";
+
+    document.getElementById('cake-letter-view').classList.remove('hidden');
+    document.getElementById('cake-wish-view').classList.add('hidden');
+    document.getElementById('closed-envelope-box').classList.remove('hidden');
+    document.getElementById('opened-letter-box').classList.add('hidden');
+
+    document.querySelectorAll('#cake-flames path').forEach(f => f.classList.remove('flame-out'));
+    document.getElementById('cake-header').classList.remove('hidden');
+    const blowBtn = document.getElementById('btn-blow-candles');
+    blowBtn.classList.remove('hidden', 'opacity-60');
+    blowBtn.disabled = false;
+    document.getElementById('finale-banner').classList.add('hidden');
+    document.getElementById('finale-quote-card').classList.add('hidden');
+    document.getElementById('btn-replay-galaxy').classList.add('hidden');
+
+    goToStage(0);
+  }
+
+  // Initialize Everything on Window Load
+  window.addEventListener('load', () => {
+    resizeCanvas();
+    initStars();
+    animateCosmos();
+    buildZodiacWheel();
+    renderNoteNebula();
+    renderConstellation();
+    updatePhotoBadge();
+  });
+
+  window.addEventListener('resize', resizeCanvas);
+</script>
+</body>
+</html>
